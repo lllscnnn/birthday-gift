@@ -15,9 +15,9 @@ window.GIFT_CONFIG = {
   cover: "assets/cover.svg",
   birthday: "2006-12-25",
 
-  music: "assets/audio/music.mp3",
+  music: "assets/audio/carousel-inst.mp3",
   voice: "assets/audio/voice-demo.mp3",
-  musicLabel: "示例语音 + 示例配乐 · 等你换成自己的声音",
+  musicLabel: "BGM · 旋转木马 inst",
 
   // 以下照片都是程序画的占位插画，不是真实照片；之后换成自己的照片即可
   photos: [

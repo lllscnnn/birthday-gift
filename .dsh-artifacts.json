@@ -6,10 +6,11 @@
       "title": "给麻瑞颖的生日小礼物",
       "kind": "html",
       "createdAt": "2026-12-20T12:29:50.328Z",
-      "updatedAt": "2026-12-20T12:29:50.328Z",
-      "rev": 1,
+      "updatedAt": "2026-12-20T12:59:15.587Z",
+      "rev": 2,
       "files": [
         "app.js",
+        "assets/audio/carousel-inst.mp3",
         "assets/audio/music.mp3",
         "assets/audio/voice-demo.mp3",
         "assets/cover.svg",
@@ -31,7 +32,7 @@
         "index.html",
         "style.css"
       ],
-      "description": "一份可以一页一页翻的生日小礼物：旋转木马、拍立得、密码门、许愿蜡烛和留言。当前为预览版，语音和照片还会更换。"
+      "description": "一份可以一页一页翻的生日小礼物：旋转木马、拍立得、密码门、许愿蜡烛和留言。当前为预览版，语音和照片还会更换；旋转木马配乐已换成《旋转木马 inst》。"
     }
   },
   "tombstones": []
