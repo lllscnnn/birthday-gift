@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'" data-dsh-artifacts>
+<meta name="robots" content="noindex, nofollow" data-dsh-artifacts>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4e9">
+  <title>给 麻瑞颖</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景光、飘雪、颗粒 -->
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+  <main class="deck" id="deck">
+    <!-- ============ 封面 ============ -->
+    <section class="page cover is-active" id="cover" aria-label="封面">
+      <div class="cover-mist mist-a" aria-hidden="true"></div>
+      <div class="cover-mist mist-b" aria-hidden="true"></div>
+
+      <div class="cover-inner">
+        <p class="eyebrow reveal">DECEMBER · 25</p>
+
+        <figure class="window reveal" style="--delay:.12s">
+          <img src="assets/cover.svg" alt="一扇通向绿意的窗" id="coverImg">
+          <span class="window-glass" aria-hidden="true"></span>
+          <figcaption class="window-caption">今天，光都站在你这边。</figcaption>
+        </figure>
+
+        <h1 class="cover-title reveal" style="--delay:.24s">给 <span data-name></span></h1>
+        <p class="cover-sub reveal" style="--delay:.36s">穿过今天的光，<br>有三件小事，藏在下面。</p>
+
+        <button class="down-btn reveal" id="enterBtn" type="button" style="--delay:.48s">
+          <span>轻轻推开门</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 壹 · 旋转木马 ============ -->
+    <section class="page chapter chapter-music" id="music-section" aria-hidden="true">
+      <header class="chapter-head reveal">
+        <span class="chapter-no">壹</span>
+        <h2>旋转木马</h2>
+        <p class="chapter-desc">轻触木马，听我说第一句话。</p>
+      </header>
+
+      <div class="carousel-wrap reveal" style="--delay:.08s">
+        <div class="carousel" id="carousel" role="button" tabindex="0"
+             aria-label="旋转木马，轻触播放语音和配乐，或暂停" aria-pressed="false">
+          <div class="carousel-glow" aria-hidden="true"></div>
+          <img class="carousel-roof" src="assets/decor/carousel-roof.svg" alt="" aria-hidden="true" draggable="false">
+          <div class="carousel-stage">
+            <div class="ring" id="ring"></div>
+          </div>
+          <div class="carousel-pole" aria-hidden="true"></div>
+          <img class="carousel-base" src="assets/decor/carousel-base.svg" alt="" aria-hidden="true" draggable="false">
+        </div>
+        <p class="hint" id="musicHint">轻触旋转木马 · 听我说</p>
+        <p class="audio-credit" id="musicLabel"></p>
+        <audio id="music-audio" preload="auto" loop></audio>
+        <audio id="voice-audio" preload="auto"></audio>
+      </div>
+    </section>
+
+    <!-- ============ 贰 · 拍立得 ============ -->
+    <section class="page chapter chapter-polaroid" id="polaroid-section" aria-hidden="true">
+      <header class="chapter-head reveal">
+        <span class="chapter-no">贰</span>
+        <h2>拍立得</h2>
+        <p class="chapter-desc">按下快门，把记得的日子，一张张吐出来。</p>
+      </header>
+
+      <div class="camera-area reveal" style="--delay:.08s">
+        <div class="camera" id="camera" role="button" tabindex="0" aria-label="按下快门拍一张">
+          <span class="camera-top" aria-hidden="true"></span>
+          <div class="camera-body">
+            <span class="camera-lens" aria-hidden="true"></span>
+            <span class="camera-flash" aria-hidden="true"></span>
+            <span class="camera-viewfinder" aria-hidden="true"></span>
+            <span class="camera-label" aria-hidden="true">MEMORIES</span>
+          </div>
+        </div>
+        <button class="btn-gold" id="shutter" type="button">按下快门</button>
+      </div>
+
+      <div class="photo-stack reveal" id="photoStack" style="--delay:.14s" aria-live="polite">
+        <p class="stack-empty">第一张照片，正在等它的快门。</p>
+      </div>
+    </section>
+
+    <!-- ============ 叁 · 密码门 ============ -->
+    <section class="page chapter chapter-gate" id="gate" aria-hidden="true">
+      <div class="gate-curtain" aria-hidden="true">
+        <span class="gate-flare"></span>
+        <i class="gate-spark gs1">✦</i>
+        <i class="gate-spark gs2">✦</i>
+        <i class="gate-spark gs3">✦</i>
+        <i class="gate-spark gs4">✦</i>
+        <i class="gate-spark gs5">✦</i>
+        <i class="gate-spark gs6">✦</i>
+      </div>
+
+      <header class="chapter-head reveal">
+        <span class="chapter-no">叁</span>
+        <h2>一扇只认生日的门</h2>
+        <p class="chapter-desc">我把它锁起来了。</p>
+      </header>
+
+      <div class="door-scene reveal" id="doorScene">
+        <div class="door-glow" aria-hidden="true"></div>
+        <div class="door-frame">
+          <span class="door-sign">仅 · 限 · 今 · 日</span>
+          <div class="door-interior" aria-hidden="true"></div>
+          <div class="door-leaf left" aria-hidden="true"><span class="door-knob"></span></div>
+          <div class="door-leaf right" aria-hidden="true"><span class="door-knob"></span></div>
+          <div class="door-wreath" aria-hidden="true">
+            <img src="assets/decor/wreath.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <form class="gate-form reveal" id="gateForm" novalidate style="--delay:.1s">
+        <label class="gate-label" for="birthdayInput">输入密码</label>
+        <div class="gate-row">
+          <input id="birthdayInput" name="birthday" type="text"
+                 autocomplete="off" spellcheck="false"
+                 aria-describedby="gateError">
+          <button class="btn-gold" type="submit">开门</button>
+        </div>
+        <p class="gate-error" id="gateError" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ============ 门后 · 许愿吹蜡烛 ============ -->
+    <section class="page chapter chapter-cake" id="cake-section" hidden aria-hidden="true">
+      <header class="cake-head">
+        <p class="eyebrow">MERRY CHRISTMAS · HAPPY BIRTHDAY</p>
+        <h2 class="cake-title">生日快乐，<span data-name></span></h2>
+      </header>
+
+      <div class="cake-scene">
+        <div class="cake" id="cake" role="button" tabindex="0" aria-label="吹灭蜡烛">
+          <div class="candle-row" aria-hidden="true">
+            <span class="candle"><i class="flame"></i><i class="smoke"></i></span>
+            <span class="candle"><i class="flame"></i><i class="smoke"></i></span>
+            <span class="candle"><i class="flame"></i><i class="smoke"></i></span>
+            <span class="candle"><i class="flame"></i><i class="smoke"></i></span>
+            <span class="candle"><i class="flame"></i><i class="smoke"></i></span>
+          </div>
+          <div class="tier tier-top"><span class="topper">HBD</span></div>
+          <div class="tier tier-bottom"></div>
+          <div class="plate" aria-hidden="true"></div>
+        </div>
+
+        <p class="hint" id="cakeHint">闭上眼睛，许个愿，然后按住下面把蜡烛吹灭。</p>
+        <button class="btn-gold blow-btn" id="blowBtn" type="button">
+          <span class="blow-label">按住 · 吹灭蜡烛</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 最后一页 · 留言 ============ -->
+    <section class="page chapter chapter-message" id="message-section" hidden aria-hidden="true">
+      <div class="message" id="messageBox">
+        <div class="message-rule" aria-hidden="true"><span>✦</span></div>
+        <p class="signature" data-signature></p>
+        <button class="btn-ghost" id="againBtn" type="button">再坐一次旋转木马</button>
+      </div>
+
+      <footer class="site-footer">
+        <p>MADE WITH ♥ FOR YOU</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 翻页导航 -->
+  <nav class="pager" id="pager" aria-label="翻页">
+    <button class="pager-btn" id="prevPage" type="button" aria-label="上一页">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <span class="pager-dots" id="pagerDots" aria-hidden="true"></span>
+    <button class="pager-btn" id="nextPage" type="button" aria-label="下一页">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

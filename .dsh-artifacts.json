@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "artifacts": {
+    "a-little-gift": {
+      "id": "a-little-gift",
+      "title": "给麻瑞颖的生日小礼物",
+      "kind": "html",
+      "createdAt": "2026-12-20T12:29:50.328Z",
+      "updatedAt": "2026-12-20T12:29:50.328Z",
+      "rev": 1,
+      "files": [
+        "app.js",
+        "assets/audio/music.mp3",
+        "assets/audio/voice-demo.mp3",
+        "assets/cover.svg",
+        "assets/decor/carousel-base.svg",
+        "assets/decor/carousel-roof.svg",
+        "assets/decor/holly.svg",
+        "assets/decor/horse-a.svg",
+        "assets/decor/horse-b.svg",
+        "assets/decor/tree.svg",
+        "assets/decor/wreath.svg",
+        "assets/grain.png",
+        "assets/photos/01-pavilion.svg",
+        "assets/photos/02-koi.svg",
+        "assets/photos/03-bridge.svg",
+        "assets/photos/04-houses.svg",
+        "assets/photos/05-lake.svg",
+        "assets/photos/06-temple.svg",
+        "config.js",
+        "index.html",
+        "style.css"
+      ],
+      "description": "一份可以一页一页翻的生日小礼物：旋转木马、拍立得、密码门、许愿蜡烛和留言。当前为预览版，语音和照片还会更换。"
+    }
+  },
+  "tombstones": []
+}
