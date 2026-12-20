@@ -16,7 +16,7 @@ window.GIFT_CONFIG = {
   birthday: "2006-12-25",
 
   music: "assets/audio/carousel-inst.mp3",
-  voice: "assets/audio/voice-demo.mp3",
+  voice: "assets/audio/voice.mp3",
   musicLabel: "BGM · 旋转木马 inst",
 
   // 以下照片已换成真实照片；按顺序循环播放，最多同时叠放 4 张
