@@ -54,7 +54,7 @@
 
       <div class="carousel-wrap reveal" style="--delay:.08s">
         <div class="carousel" id="carousel" role="button" tabindex="0"
-             aria-label="旋转木马，轻触播放语音和配乐，或暂停" aria-pressed="false">
+             aria-label="旋转木马，轻触播放语音，语音播放时再点一下暂停" aria-pressed="false">
           <div class="carousel-glow" aria-hidden="true"></div>
           <img class="carousel-roof" src="assets/decor/carousel-roof.svg" alt="" aria-hidden="true" draggable="false">
           <div class="carousel-stage">
@@ -65,8 +65,8 @@
         </div>
         <p class="hint" id="musicHint">轻触旋转木马 · 听我说</p>
         <p class="audio-credit" id="musicLabel"></p>
-        <audio id="music-audio" preload="auto" loop></audio>
-        <audio id="voice-audio" preload="auto"></audio>
+        <audio id="music-audio" preload="auto" loop playsinline></audio>
+        <audio id="voice-audio" preload="auto" playsinline></audio>
       </div>
     </section>
 

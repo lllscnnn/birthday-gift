@@ -110,7 +110,7 @@
     });
   }
 
-  function showPage(el) {
+  function showPage(el, opts) {
     if (!el || el.hidden) return false;
     var list = visiblePages();
     if (list.indexOf(el) === -1) return false;
@@ -128,6 +128,9 @@
     el.scrollTop = 0;
     updatePager();
     revealPage(el);
+    if (el.id === "music-section" && !(opts && opts.skipAutoBgm)) {
+      startBgmOnEnter();
+    }
     var ae = document.activeElement;
     if (ae && ae !== document.body && !el.contains(ae) && pager && !pager.contains(ae) && ae.blur) {
       ae.blur();
@@ -332,17 +335,19 @@
 
   function updateMusicUI() {
     if (musicSection) musicSection.classList.toggle("playing", playing);
-    if (carousel) carousel.setAttribute("aria-pressed", playing ? "true" : "false");
+    if (carousel) carousel.setAttribute("aria-pressed", voicePlaying ? "true" : "false");
     setCarouselSpin(playing);
     if (!musicHint) return;
-    if (!playing) {
+    if (voicePlaying) {
+      musicHint.textContent = "♪ 正在听 · 语音和配乐一起";
+    } else if (playing) {
+      musicHint.textContent = voiceAvailable
+        ? "♪ 配乐正在播放 · 轻触旋转木马听我说"
+        : "♪ 配乐正在播放";
+    } else {
       musicHint.textContent = voiceAvailable
         ? "轻触旋转木马 · 听我说"
         : "轻触旋转木马 · 播放音乐";
-    } else if (voicePlaying) {
-      musicHint.textContent = "♪ 正在听 · 语音和配乐一起";
-    } else {
-      musicHint.textContent = "♪ 配乐正在播放 · 轻触暂停";
     }
   }
 
@@ -353,9 +358,8 @@
     audio.volume = BGM_LEVEL;
     audio.addEventListener("error", function () {
       playing = false;
-      voicePlaying = false;
       updateMusicUI();
-      if (musicHint) musicHint.textContent = "没有找到配乐文件，把音频放进 assets/audio/ 就好。";
+      if (musicHint && !voicePlaying) musicHint.textContent = "没有找到配乐文件，把音频放进 assets/audio/ 就好。";
     });
   }
 
@@ -378,36 +382,69 @@
 
   updateMusicUI();
 
-  function startVoiceAndMusic() {
+  function startBgmOnEnter() {
     if (!audio) return;
+    if (audio.paused) {
+      try { audio.currentTime = 0; } catch (e) {}
+    }
+    playing = true;
+    audio.volume = voicePlaying ? BGM_UNDER_VOICE : BGM_LEVEL;
+    if (audio.paused) {
+      var musicPromise = audio.play();
+      if (musicPromise && typeof musicPromise.catch === "function") {
+        musicPromise.catch(function () {
+          if (audio.paused) {
+            playing = false;
+            updateMusicUI();
+          }
+        });
+      }
+    }
+    updateMusicUI();
+  }
+
+  function startVoiceAndMusic() {
+    if (!audio && !voiceAudio) return;
+    var hasVoice = !!(voiceAudio && voiceAvailable);
     if (voiceAudio) {
       voiceAudio.pause();
       try { voiceAudio.currentTime = 0; } catch (e) {}
+      voiceAudio.volume = 1;
     }
-    try { audio.currentTime = 0; } catch (e) {}
-    playing = true;
-    voicePlaying = voiceAvailable;
-    audio.volume = voicePlaying ? BGM_UNDER_VOICE : BGM_LEVEL;
+    voicePlaying = hasVoice;
 
-    var musicPromise = audio.play();
-    if (musicPromise && typeof musicPromise.catch === "function") {
-      musicPromise.catch(function () {
-        playing = false;
-        voicePlaying = false;
-        if (voiceAudio) voiceAudio.pause();
-        updateMusicUI();
-      });
+    if (audio) {
+      audio.volume = hasVoice ? BGM_UNDER_VOICE : BGM_LEVEL;
+      if (audio.paused) {
+        try { audio.currentTime = 0; } catch (e) {}
+        playing = true;
+        var musicPromise = audio.play();
+        if (musicPromise && typeof musicPromise.catch === "function") {
+          musicPromise.catch(function () {
+            if (audio.paused) {
+              playing = false;
+              updateMusicUI();
+            }
+          });
+        }
+      } else {
+        playing = true;
+      }
     }
-    if (voicePlaying) {
+
+    if (hasVoice) {
       var voicePromise = voiceAudio.play();
       if (voicePromise && typeof voicePromise.catch === "function") {
         voicePromise.catch(function () {
           voicePlaying = false;
-          audio.volume = BGM_LEVEL;
+          if (audio) audio.volume = BGM_LEVEL;
           updateMusicUI();
         });
       }
+    } else if (audio) {
+      audio.volume = BGM_LEVEL;
     }
+
     updateMusicUI();
   }
 
@@ -422,7 +459,7 @@
 
   function toggleMusic() {
     if (!audio && !voiceAudio) return;
-    if (playing) {
+    if (voicePlaying || (!voiceAvailable && playing)) {
       pauseVoiceAndMusic();
     } else {
       startVoiceAndMusic();
@@ -857,8 +894,8 @@
   var againBtn = $("#againBtn");
   if (againBtn) {
     againBtn.addEventListener("click", function () {
-      showPage($("#music-section"));
-      if (!playing) startVoiceAndMusic();
+      showPage($("#music-section"), { skipAutoBgm: true });
+      startVoiceAndMusic();
     });
   }
 
