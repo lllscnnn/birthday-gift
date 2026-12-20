@@ -6,8 +6,8 @@
       "title": "给麻瑞颖的生日小礼物",
       "kind": "html",
       "createdAt": "2026-12-20T12:29:50.328Z",
-      "updatedAt": "2026-12-20T13:10:38.857Z",
-      "rev": 3,
+      "updatedAt": "2026-12-20T13:32:47.111Z",
+      "rev": 4,
       "files": [
         "app.js",
         "assets/audio/carousel-inst.mp3",
@@ -22,17 +22,22 @@
         "assets/decor/tree.svg",
         "assets/decor/wreath.svg",
         "assets/grain.png",
+        "assets/photos/01-golden.jpg",
         "assets/photos/01-pavilion.svg",
         "assets/photos/02-koi.svg",
+        "assets/photos/02-selfie.jpg",
         "assets/photos/03-bridge.svg",
+        "assets/photos/03-call.jpg",
+        "assets/photos/04-blur.jpg",
         "assets/photos/04-houses.svg",
+        "assets/photos/05-costume.jpg",
         "assets/photos/05-lake.svg",
         "assets/photos/06-temple.svg",
         "config.js",
         "index.html",
         "style.css"
       ],
-      "description": "一份可以一页一页翻的生日小礼物：旋转木马、拍立得、密码门、许愿蜡烛和留言。进入旋转木马页会自动播放《旋转木马 inst》BGM，轻触木马播放语音。当前为预览版，语音和照片还会更换。"
+      "description": "一份可以一页一页翻的生日小礼物：旋转木马、拍立得、密码门、许愿蜡烛和留言。拍立得已换成 5 张真实照片；进入旋转木马页会自动播放《旋转木马 inst》BGM；语音仍是占位朗读。"
     }
   },
   "tombstones": []

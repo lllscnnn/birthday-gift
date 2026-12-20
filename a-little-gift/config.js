@@ -19,14 +19,14 @@ window.GIFT_CONFIG = {
   voice: "assets/audio/voice-demo.mp3",
   musicLabel: "BGM · 旋转木马 inst",
 
-  // 以下照片都是程序画的占位插画，不是真实照片；之后换成自己的照片即可
+  // 以下照片已换成真实照片；按顺序循环播放，最多同时叠放 4 张
+  // 想加配文，把 caption 留空的地方写成一句话即可
   photos: [
-    { src: "assets/photos/01-pavilion.svg", caption: "示例图 · 雾里的亭子" },
-    { src: "assets/photos/02-koi.svg", caption: "示例图 · 锦鲤池" },
-    { src: "assets/photos/03-bridge.svg", caption: "示例图 · 石桥与光" },
-    { src: "assets/photos/04-houses.svg", caption: "示例图 · 木屋与青苔" },
-    { src: "assets/photos/05-lake.svg", caption: "示例图 · 湖边的树" },
-    { src: "assets/photos/06-temple.svg", caption: "示例图 · 雪屋檐" }
+    { src: "assets/photos/01-golden.jpg", caption: "" },
+    { src: "assets/photos/02-selfie.jpg", caption: "" },
+    { src: "assets/photos/03-call.jpg", caption: "" },
+    { src: "assets/photos/04-blur.jpg", caption: "" },
+    { src: "assets/photos/05-costume.jpg", caption: "" }
   ],
 
   message: [
