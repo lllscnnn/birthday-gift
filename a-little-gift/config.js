@@ -20,13 +20,13 @@ window.GIFT_CONFIG = {
   musicLabel: "BGM · 旋转木马 inst",
 
   // 以下照片已换成真实照片；按顺序循环播放，最多同时叠放 4 张
-  // 想加配文，把 caption 留空的地方写成一句话即可
+  // 想改配文，直接改每张后面的 caption 即可
   photos: [
-    { src: "assets/photos/01-golden.jpg", caption: "" },
-    { src: "assets/photos/02-selfie.jpg", caption: "" },
-    { src: "assets/photos/03-call.jpg", caption: "" },
-    { src: "assets/photos/04-blur.jpg", caption: "" },
-    { src: "assets/photos/05-costume.jpg", caption: "" }
+    { src: "assets/photos/01-golden.jpg", caption: "金色传说" },
+    { src: "assets/photos/02-selfie.jpg", caption: "两啥子" },
+    { src: "assets/photos/03-call.jpg", caption: "猜猜哪来的✌︎' ֊'" },
+    { src: "assets/photos/04-blur.jpg", caption: "好像在补作业" },
+    { src: "assets/photos/05-costume.jpg", caption: "一个古风女子" }
   ],
 
   message: [
