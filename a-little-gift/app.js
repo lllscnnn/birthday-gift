@@ -560,6 +560,95 @@
     src.start();
   }
 
+  function playFireworksSound() {
+    var ctx = getCtx();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    var sr = ctx.sampleRate;
+
+    // 礼花炮“嘭”的一声：短促的噪声 + 低频
+    var popLength = Math.floor(sr * 0.35);
+    var popBuffer = ctx.createBuffer(1, popLength, sr);
+    var popData = popBuffer.getChannelData(0);
+    for (var i = 0; i < popLength; i++) {
+      var t = i / sr;
+      popData[i] = (Math.random() * 2 - 1) * Math.exp(-t * 16) * 0.78;
+    }
+    var popSource = ctx.createBufferSource();
+    popSource.buffer = popBuffer;
+    var popFilter = ctx.createBiquadFilter();
+    popFilter.type = "lowpass";
+    popFilter.frequency.setValueAtTime(3200, now);
+    popFilter.frequency.exponentialRampToValueAtTime(500, now + 0.25);
+    var popGain = ctx.createGain();
+    popGain.gain.setValueAtTime(0.0001, now);
+    popGain.gain.exponentialRampToValueAtTime(0.28, now + 0.008);
+    popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    popSource.connect(popFilter);
+    popFilter.connect(popGain);
+    popGain.connect(ctx.destination);
+    popSource.start(now);
+
+    var thump = ctx.createOscillator();
+    thump.type = "sine";
+    thump.frequency.setValueAtTime(140, now);
+    thump.frequency.exponentialRampToValueAtTime(48, now + 0.22);
+    var thumpGain = ctx.createGain();
+    thumpGain.gain.setValueAtTime(0.0001, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.17, now + 0.008);
+    thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    thump.connect(thumpGain);
+    thumpGain.connect(ctx.destination);
+    thump.start(now);
+    thump.stop(now + 0.3);
+
+    // 彩带散开的“噼啪”声
+    var sparkleLength = Math.floor(sr * 1.5);
+    var sparkleBuffer = ctx.createBuffer(2, sparkleLength, sr);
+    for (var ch = 0; ch < 2; ch++) {
+      var channel = sparkleBuffer.getChannelData(ch);
+      for (var p = 0; p < 22; p++) {
+        var start = 0.14 + Math.random() * 1.1;
+        var burst = 0.004 + Math.random() * 0.016;
+        var amp = 0.1 + Math.random() * 0.3;
+        var startSample = Math.floor(start * sr);
+        var burstSamples = Math.max(1, Math.floor(burst * sr));
+        for (var j = 0; j < burstSamples && startSample + j < sparkleLength; j++) {
+          channel[startSample + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / (burstSamples * 0.3));
+        }
+      }
+    }
+    var sparkleSource = ctx.createBufferSource();
+    sparkleSource.buffer = sparkleBuffer;
+    var sparkleFilter = ctx.createBiquadFilter();
+    sparkleFilter.type = "highpass";
+    sparkleFilter.frequency.value = 1200;
+    var sparkleGain = ctx.createGain();
+    sparkleGain.gain.setValueAtTime(0.0001, now);
+    sparkleGain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
+    sparkleGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+    sparkleSource.connect(sparkleFilter);
+    sparkleFilter.connect(sparkleGain);
+    sparkleGain.connect(ctx.destination);
+    sparkleSource.start(now + 0.05);
+
+    // 礼花散开时的几颗小铃音
+    [1046.5, 1318.51, 1567.98, 2093.0, 2637.02].forEach(function (freq, index) {
+      var start = now + 0.08 + index * 0.09;
+      var osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      var toneGain = ctx.createGain();
+      toneGain.gain.setValueAtTime(0.0001, start);
+      toneGain.gain.exponentialRampToValueAtTime(0.05, start + 0.01);
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+      osc.connect(toneGain);
+      toneGain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.5);
+    });
+  }
+
   /* ---------- 拍立得 ---------- */
   var photoStack = $("#photoStack");
   var camera = $("#camera");
@@ -851,6 +940,7 @@
       window.setTimeout(function () {
         revealMessage();
         confetti();
+        playFireworksSound();
       }, 260);
     }, 450);
   }
